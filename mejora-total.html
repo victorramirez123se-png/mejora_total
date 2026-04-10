@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mejora Total - Impulsando Negocios en Sechura, Piura</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Encabezado */
+        header {
+            background: #ffffff;
+            color: #1a3a52;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(26, 58, 82, 0.06);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1a3a52;
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #2c3e50;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* Sección Hero */
+        .hero {
+            background: linear-gradient(rgba(26, 58, 82, 0.65), rgba(26, 58, 82, 0.65)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200') center/cover;
+            background-attachment: fixed;
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            background-color: #d4af37;
+            color: #1a3a52;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #d4af37;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #d4af37;
+            border-color: #d4af37;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d4af37;
+            color: #1a3a52;
+        }
+
+        /* Secciones */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.4rem;
+            margin-bottom: 0.5rem;
+            color: #1a3a52;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #7a8fa8;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        /* Sección Sobre Nosotros */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #1a3a52;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.3rem;
+            color: #5a6b7d;
+            line-height: 1.9;
+        }
+
+        .about-image {
+            background: linear-gradient(rgba(26, 58, 82, 0.7), rgba(26, 58, 82, 0.7)), url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600') center/cover;
+            border-radius: 12px;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            box-shadow: 0 8px 24px rgba(26, 58, 82, 0.12);
+        }
+
+        /* Sección Servicios */
+        .services {
+            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            color: #2c3e50;
+            padding: 2.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid #d4af37;
+            box-shadow: 0 4px 12px rgba(26, 58, 82, 0.08);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(26, 58, 82, 0.12);
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            color: #1a3a52;
+        }
+
+        .service-card p {
+            color: #7a8fa8;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Formulario de Contacto */
+        .contact {
+            background: white;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.6rem;
+            color: #1a3a52;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #d8dfe8;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background-color: #f5f7fa;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #d4af37;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a3a52;
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #d4af37;
+            font-size: 1.05rem;
+        }
+
+        .footer-section p {
+            font-size: 0.9rem;
+            color: #b8c9d9;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: #b8c9d9;
+            font-size: 0.9rem;
+        }
+
+        /* Social Sharing */
+        .social-sharing {
+            text-align: center;
+        }
+
+        .social-sharing h4 {
+            margin-bottom: 1rem;
+            color: #d4af37;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #d4af37;
+            color: #1a3a52;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background-color: #b8952a;
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .header-content {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Mejora Total</div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Impulsando Negocios en Sechura, Piura</h1>
+            <p>Ayudamos a pequeños emprendedores a crecer y mejorar sus operaciones con soluciones innovadoras</p>
+            <a href="#contacto" class="btn">Contáctanos</a>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section class="about" id="nosotros">
+        <div class="container">
+            <h2>Sobre Mejora Total</h2>
+            <p class="section-subtitle">Nuestro compromiso con el crecimiento empresarial</p>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Nuestra Misión</h3>
+                    <p>En Mejora Total nos dedicamos a ayudar a los pequeños emprendedores de Sechura y Piura a impulsar
+                        sus negocios. Nuestro objetivo es proporcionar herramientas y conocimientos que permitan a
+                        nuestros clientes optimizar sus operaciones y alcanzar el éxito sostenible.</p>
+                    <p>Entendemos los desafíos únicos que enfrentan los emprendedores locales y ofrecemos soluciones
+                        personalizadas que se adaptan a sus necesidades específicas.</p>
+                    <a href="#servicios" class="btn">Conoce Nuestros Servicios</a>
+                </div>
+                <div class="about-image">
+                    Apoyando el emprendimiento local en Sechura, Piura
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <h2>Nuestros Servicios</h2>
+            <p class="section-subtitle">Soluciones integrales para el crecimiento de tu negocio</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Estudios de Mercado</h3>
+                    <p>Realizamos análisis detallados del mercado dependiendo de tu rubro, identificando oportunidades
+                        de crecimiento y estrategias efectivas para posicionarte en Sechura y Piura.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Aplicaciones y Software</h3>
+                    <p>Desarrollamos soluciones tecnológicas personalizadas para el manejo eficiente de registros de
+                        operaciones, inventario y logística, facilitando la gestión diaria de tu negocio.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Publicidad y Marketing</h3>
+                    <p>Estrategias de publicidad efectivas adaptadas al mercado local, ayudándote a aumentar la
+                        visibilidad de tu negocio y atraer más clientes en la región.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Consultoría Empresarial</h3>
+                    <p>Asesoramiento profesional para optimizar procesos, mejorar la eficiencia operativa y desarrollar
+                        planes de crecimiento sostenibles para tu emprendimiento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <h2>Contáctanos</h2>
+            <p class="section-subtitle">¿Listo para impulsar tu negocio? Hablemos</p>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Nombre</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="business">Tipo de Negocio</label>
+                    <select id="business" name="business">
+                        <option value="">Selecciona tu rubro</option>
+                        <option value="comercio">Comercio</option>
+                        <option value="servicios">Servicios</option>
+                        <option value="manufactura">Manufactura</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensaje</label>
+                    <textarea id="message" name="message"
+                        placeholder="Cuéntanos sobre tu negocio y cómo podemos ayudarte..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Mejora Total</h4>
+                    <p>Impulsando el emprendimiento en Sechura, Piura con soluciones innovadoras y personalizadas.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Servicios</h4>
+                    <p>Estudios de mercado, desarrollo de software, consultoría empresarial y estrategias de publicidad.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Sechura, Piura<br>
+                        Email: info@mejoratotal.com<br>
+                        Tel: +51 XXX XXX XXX</p>
+                </div>
+                <div class="footer-section social-sharing">
+                    <h4>Comparte</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=https://mejoratotal.com"
+                            class="social-link" target="_blank">F</a>
+                        <a href="https://twitter.com/intent/tweet?url=https://mejoratotal.com&text=Conoce%20Mejora%20Total%20-%20Impulsando%20negocios%20en%20Sechura%2C%20Piura"
+                            class="social-link" target="_blank">T</a>
+                        <a href="https://wa.me/?text=Conoce%20Mejora%20Total%20-%20Impulsando%20negocios%20en%20Sechura%2C%20Piura%20https://mejoratotal.com"
+                            class="social-link" target="_blank">W</a>
+                        <a href="mailto:?subject=Conoce%20Mejora%20Total&body=Te%20recomiendo%20visitar%20Mejora%20Total%20-%20Impulsando%20negocios%20en%20Sechura%2C%20Piura%20https://mejoratotal.com"
+                            class="social-link" target="_blank">E</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mejora Total. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
